@@ -1,13 +1,13 @@
 import sys
 from sentence_transformers import SentenceTransformer
-from qdrant_client import QdrantClient
+from ingest import qdrant_client
 from qdrant_client.models import Filter, FieldCondition, MatchAny
 
 question = sys.argv[1]
 groups = sys.argv[2:] or ["technicien"]
 
 model = SentenceTransformer("sentence-transformers/clip-ViT-B-32-multilingual-v1", device="cuda")
-client = QdrantClient(path="./qdrant_data")
+client = qdrant_client()
 
 vec = model.encode(question, normalize_embeddings=True).tolist()
 hits = client.query_points(

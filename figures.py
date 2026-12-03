@@ -1,17 +1,58 @@
-import re, uuid
+import os, re, uuid
 from pathlib import Path
 import pymupdf
 from PIL import Image
 from sentence_transformers import SentenceTransformer
-from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct
-from ingest import DOCS_DIR, groups_for
 from qdrant_client.models import Distance, VectorParams, PointStruct, PointIdsList
+from ingest import DOCS_DIR, load_groups, qdrant_client
 
 COLLECTION = "maintidoc_images"
 FIG_DIR = Path("data/figures")
 MIN_SIDE = 100                      # taille minimale (en points PDF) d'une figure
 CAPTION_RE = re.compile(r"^(Figure|Fig\.)\s*\d+", re.I)
+IMAGE_MODEL = "clip-ViT-B-32"                                     # encodeur d'images
+TEXT_MODEL = "sentence-transformers/clip-ViT-B-32-multilingual-v1"  # questions (même espace)
+
+_image_model = None
+_ocr_ready = None
+
+def image_model():
+    """Chargé à la première utilisation seulement (VRAM limitée)."""
+    global _image_model
+    if _image_model is None:
+        _image_model = SentenceTransformer(IMAGE_MODEL, device="cuda")
+    return _image_model
+
+def ocr(image):
+    """Texte lu sur la figure (Tesseract). Renvoie "" si Tesseract n'est pas installé."""
+    global _ocr_ready
+    if _ocr_ready is False:
+        return ""
+    try:
+        import pytesseract
+        if os.getenv("TESSERACT_CMD"):
+            pytesseract.pytesseract.tesseract_cmd = os.getenv("TESSERACT_CMD")
+        if _ocr_ready is None:
+            pytesseract.get_tesseract_version()
+            _ocr_ready = True
+        try:
+            text = pytesseract.image_to_string(image, lang="fra+eng")
+        except pytesseract.TesseractError:          # pack de langue fra absent
+            text = pytesseract.image_to_string(image)
+    except Exception:
+        _ocr_ready = False
+        print("OCR désactivé : Tesseract introuvable (voir README).")
+        return ""
+    return " ".join(text.split())[:1000]
+
+def figure_text(caption, ocr_text):
+    """Texte cherchable et citable d'une figure : légende + texte lu dessus."""
+    parts = []
+    if caption:
+        parts.append(f"Légende : {caption}")
+    if ocr_text:
+        parts.append(f"Texte de la figure : {ocr_text}")
+    return " ; ".join(parts)
 
 def overlap_area(a, b):
     i = a & b
@@ -74,45 +115,61 @@ def find_caption(page, rect):
                 best, best_d = text, d
     return best[:300]
 
+def ensure_collection(client):
+    if not client.collection_exists(COLLECTION):
+        client.create_collection(
+            COLLECTION, vectors_config=VectorParams(size=512, distance=Distance.COSINE))
+
+def index_figures(pdf_path, groups, client, verbose=False):
+    """Extrait les figures d'un PDF, les enregistre en PNG et les indexe (CLIP).
+    Renvoie la liste des identifiants de points indexés."""
+    pdf_path = Path(pdf_path)
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    doc_id, records = pdf_path.stem, []
+    with pymupdf.open(pdf_path) as pdf:
+        for pno, page in enumerate(pdf, start=1):
+            for i, (rect, source) in enumerate(figure_regions(page)):
+                clip = (rect + (-4, -4, 4, 4)) & page.rect
+                element_id = f"{doc_id}_p{pno}_fig{i}"
+                out = FIG_DIR / f"{element_id}.png"
+                page.get_pixmap(clip=clip, dpi=150).save(out)
+                caption = find_caption(page, rect)
+                ocr_text = ocr(Image.open(out))
+                records.append({
+                    "kind": "figure",
+                    "document_id": doc_id, "page": pno, "element_id": element_id,
+                    "caption": caption, "ocr_text": ocr_text,
+                    "text": figure_text(caption, ocr_text),
+                    "image_path": str(out), "source": source,
+                    "allowed_groups": list(groups),
+                })
+                if verbose:
+                    print(f"  p.{pno} fig{i} [{source}]{' +OCR' if ocr_text else ''}")
+    if not records:
+        return []
+    ensure_collection(client)
+    images = [Image.open(r["image_path"]).convert("RGB") for r in records]
+    vecs = image_model().encode(images, batch_size=16, normalize_embeddings=True)
+    points = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, r["element_id"])),
+                          vector=v.tolist(), payload=r)
+              for r, v in zip(records, vecs)]
+    client.upsert(COLLECTION, points=points)
+    return [p.id for p in points]
+
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     for f in FIG_DIR.glob("*.png"):
         f.unlink()
 
-    model = SentenceTransformer("clip-ViT-B-32", device="cuda")
-    client = QdrantClient(path="./qdrant_data")
-    if not client.collection_exists(COLLECTION):
-        client.create_collection(
-            COLLECTION, vectors_config=VectorParams(size=512, distance=Distance.COSINE))
+    client = qdrant_client()
+    ensure_collection(client)
 
     keep_ids = set()
     for pdf_path in sorted(DOCS_DIR.glob("*.pdf")):
-        doc_id, groups = pdf_path.stem, list(groups_for(pdf_path.name))
-        records = []
-        with pymupdf.open(pdf_path) as pdf:
-            for pno, page in enumerate(pdf, start=1):
-                for i, (rect, source) in enumerate(figure_regions(page)):
-                    clip = (rect + (-4, -4, 4, 4)) & page.rect
-                    element_id = f"{doc_id}_p{pno}_fig{i}"
-                    out = FIG_DIR / f"{element_id}.png"
-                    page.get_pixmap(clip=clip, dpi=150).save(out)
-                    records.append({
-                        "document_id": doc_id, "page": pno, "element_id": element_id,
-                        "caption": find_caption(page, rect), "image_path": str(out),
-                        "source": source, "allowed_groups": groups,
-                    })
-                    print(f"  p.{pno} fig{i} [{source}]")
-        if not records:
-            print(f"{pdf_path.name} : aucune figure détectée")
-            continue
-        images = [Image.open(r["image_path"]).convert("RGB") for r in records]
-        vecs = model.encode(images, batch_size=16, normalize_embeddings=True)
-        points = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, r["element_id"])),
-                              vector=v.tolist(), payload=r)
-                  for r, v in zip(records, vecs)]
-        client.upsert(COLLECTION, points=points)
-        keep_ids.update(p.id for p in points)
-        print(f"{pdf_path.name} : {len(records)} figures indexées")
+        ids = index_figures(pdf_path, load_groups(pdf_path), client, verbose=True)
+        keep_ids.update(ids)
+        print(f"{pdf_path.name} : "
+              + (f"{len(ids)} figures indexées" if ids else "aucune figure détectée"))
 
     # supprime tout point qui n'a pas été réindexé dans cette exécution (fantômes)
     stale, offset = [], None

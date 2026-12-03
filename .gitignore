@@ -4,4 +4,6 @@ qdrant_data/
 __pycache__/
 *.pyc
 data/docs/*.pdf
+data/docs/*.groups.json
 data/figures/
+models/
