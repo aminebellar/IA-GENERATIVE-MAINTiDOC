@@ -1,0 +1,510 @@
+{
+  "date": "2026-12-03T18:10:12",
+  "source": "eval/questions.jsonl",
+  "llm": "qwen2.5:7b",
+  "prompt_version": "answer_v7",
+  "configurations": {
+    "sans reranker": {
+      "recherche": {
+        "recall@5": 0.9231,
+        "ndcg@5": 0.799,
+        "mrr@10": 0.759,
+        "questions_notees": 13,
+        "fuites": 0
+      },
+      "details_recherche": [
+        {
+          "id": "t01",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t02",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.11 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t03",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.7 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.7 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t04",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.2 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.9 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.7 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t05",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.8 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t06",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.7 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t07",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.7 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 0.38685280723454163,
+          "mrr@10": 0.2
+        },
+        {
+          "id": "t08",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.1 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t09",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.5 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.2 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t10",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.9 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "f01",
+          "category": "figure",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.2 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.3 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.8 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 0.5,
+          "mrr@10": 0.3333333333333333
+        },
+        {
+          "id": "f02",
+          "category": "figure",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.5 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.4 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 0.5,
+          "mrr@10": 0.3333333333333333
+        },
+        {
+          "id": "s01",
+          "category": "sans_source",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.3 (figure)"
+          ]
+        },
+        {
+          "id": "s02",
+          "category": "sans_source",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.7 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.2 (texte)"
+          ]
+        },
+        {
+          "id": "a01",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.6 (texte)",
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.7 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.1 (texte)"
+          ]
+        },
+        {
+          "id": "a02",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.6 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.2 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.3 (texte)"
+          ],
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "mrr@10": 0.0
+        },
+        {
+          "id": "a03",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "attention is all you need p.3 (figure)",
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "attention is all you need p.4 (figure)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)"
+          ]
+        }
+      ]
+    },
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+      "recherche": {
+        "recall@5": 0.9231,
+        "ndcg@5": 0.8663,
+        "mrr@10": 0.8558,
+        "questions_notees": 13,
+        "fuites": 0
+      },
+      "details_recherche": [
+        {
+          "id": "t01",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "Projet IA Générative Multi Modale V2 p.6 (texte)",
+            "Projet IA Générative Multi Modale V2 p.7 (texte)",
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t02",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "attention is all you need p.9 (texte)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "attention is all you need p.11 (texte)",
+            "attention is all you need p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t03",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)",
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "attention is all you need p.3 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t04",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.10 (texte)",
+            "Projet IA Générative Multi Modale V2 p.2 (texte)",
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "attention is all you need p.4 (texte)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714575,
+          "mrr@10": 0.5
+        },
+        {
+          "id": "t05",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.8 (texte)",
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.6 (texte)",
+            "attention is all you need p.7 (texte)",
+            "Projet IA Générative Multi Modale V2 p.7 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t06",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.7 (texte)",
+            "Projet IA Générative Multi Modale V2 p.9 (texte)",
+            "attention is all you need p.7 (texte)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "Projet IA Générative Multi Modale V2 p.8 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t07",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.7 (texte)",
+            "attention is all you need p.2 (texte)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "attention is all you need p.6 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t08",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "Projet IA Générative Multi Modale V2 p.5 (texte)",
+            "Projet IA Générative Multi Modale V2 p.1 (texte)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "Projet IA Générative Multi Modale V2 p.9 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t09",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.5 (texte)",
+            "attention is all you need p.2 (texte)",
+            "attention is all you need p.9 (texte)",
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.4 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "t10",
+          "category": "texte",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.1 (texte)",
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.9 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "f01",
+          "category": "figure",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.2 (texte)",
+            "attention is all you need p.3 (texte)",
+            "attention is all you need p.1 (texte)",
+            "attention is all you need p.9 (texte)",
+            "attention is all you need p.2 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714575,
+          "mrr@10": 0.5
+        },
+        {
+          "id": "f02",
+          "category": "figure",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.4 (texte)",
+            "attention is all you need p.5 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.4 (texte)",
+            "attention is all you need p.4 (texte)"
+          ],
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0
+        },
+        {
+          "id": "s01",
+          "category": "sans_source",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.3 (figure)",
+            "attention is all you need p.4 (figure)"
+          ]
+        },
+        {
+          "id": "s02",
+          "category": "sans_source",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.7 (texte)",
+            "attention is all you need p.8 (texte)",
+            "Projet IA Générative Multi Modale V2 p.4 (texte)",
+            "attention is all you need p.4 (figure)",
+            "attention is all you need p.3 (figure)"
+          ]
+        },
+        {
+          "id": "a01",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "attention is all you need p.8 (texte)",
+            "attention is all you need p.7 (texte)",
+            "attention is all you need p.8 (texte)",
+            "Projet IA Générative Multi Modale V2 p.9 (texte)",
+            "attention is all you need p.6 (texte)"
+          ]
+        },
+        {
+          "id": "a02",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.3 (texte)",
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.2 (texte)",
+            "attention is all you need p.8 (texte)",
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.5 (texte)",
+            "Feuille de route du projet IA Générative Multi Modale et Agentique p.2 (texte)"
+          ],
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "mrr@10": 0.125
+        },
+        {
+          "id": "a03",
+          "category": "acces",
+          "leaks": 0,
+          "top5": [
+            "Projet IA Générative Multi Modale V2 p.7 (texte)",
+            "Projet IA Générative Multi Modale V2 p.3 (texte)",
+            "attention is all you need p.2 (texte)",
+            "attention is all you need p.4 (texte)",
+            "attention is all you need p.1 (texte)"
+          ]
+        }
+      ]
+    }
+  }
+}
