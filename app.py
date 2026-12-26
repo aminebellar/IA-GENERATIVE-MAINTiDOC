@@ -117,7 +117,7 @@ if st.button("Envoyer", type="primary") and (question.strip() or photo):
         with st.expander(f"Sources ({len(data['citations'])})", expanded=True):
             for c in data["citations"]:
                 kind = " (figure)" if c.get("kind") == "figure" else ""
-                st.markdown(f"**[{c['ref']}]**{kind} {c['document_id']}, page {c['page']}  \n"
+                st.markdown(f"**[{c['ref']}]** ({c['kind']}) {c['document_id']}, page {c['page']}  \n"
                             f"`{c['element_id']}`")
 
     if data.get("figures"):
